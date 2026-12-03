@@ -186,7 +186,9 @@ if (journeySteps) {
   ticking = false;
   if (!journeySection) return;
   const rect = journeySection.getBoundingClientRect();
-  const scrollableDistance = Math.max(1, journeySection.offsetHeight - window.innerHeight);
+  const stickyFrame = journeySection.querySelector(':scope > .w');
+  const frameHeight = stickyFrame ? stickyFrame.getBoundingClientRect().height : window.innerHeight;
+  const scrollableDistance = Math.max(1, journeySection.offsetHeight - frameHeight);
   const travelled = Math.min(scrollableDistance, Math.max(0, -rect.top));
   const progressThroughSection = travelled / scrollableDistance;
   const index = Math.min(journeyCopy.length - 1, Math.floor(progressThroughSection * journeyCopy.length));
