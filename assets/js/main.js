@@ -178,26 +178,49 @@ if (journeySteps) {
   watermark.textContent = number;
   progress.style.width = ((index + 1) / journeyCopy.length * 100) + '%';
  };
- if ('IntersectionObserver' in window) {
-  const observer = new IntersectionObserver(entries => {
-   entries.forEach(entry => {
-    if (entry.isIntersecting) activate(Number(entry.target.dataset.step));
-   });
-  }, { root: null, rootMargin: '-42% 0px -42% 0px', threshold: 0 });
-  steps.forEach(step => observer.observe(step));
- } else {
-  const onScroll = () => {
-   const center = window.innerHeight * .5;
-   let nearest = 0, distance = Infinity;
-   steps.forEach((step, i) => {
-    const rect = step.getBoundingClientRect();
-    const d = Math.abs((rect.top + rect.height / 2) - center);
-    if (d < distance) { distance = d; nearest = i; }
-   });
-   activate(nearest);
-  };
-  window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
+ let activeIndex = 0;
+ let wheelLocked = false;
+ let wheelRemainder = 0;
+ let touchStartY = 0;
+ const moveStep = direction => {
+  const next = Math.max(0, Math.min(journeyCopy.length - 1, activeIndex + direction));
+  if (next === activeIndex) return false;
+  activeIndex = next;
+  activate(activeIndex);
+  return true;
+ };
+ const journeySection = $('#journeyTeaser');
+ if (journeySection) {
+  journeySection.addEventListener('wheel', event => {
+   const direction = Math.sign(event.deltaY);
+   if (!direction) return;
+   if ((direction < 0 && activeIndex === 0) || (direction > 0 && activeIndex === journeyCopy.length - 1)) return;
+   event.preventDefault();
+   wheelRemainder += event.deltaY;
+   if (Math.abs(wheelRemainder) < 48 || wheelLocked) return;
+   const stepDirection = Math.sign(wheelRemainder);
+   wheelRemainder = 0;
+   if (moveStep(stepDirection)) {
+    wheelLocked = true;
+    window.setTimeout(() => { wheelLocked = false; }, 520);
+   }
+  }, { passive: false });
+
+  journeySection.addEventListener('touchstart', event => {
+   touchStartY = event.touches[0].clientY;
+  }, { passive: true });
+  journeySection.addEventListener('touchmove', event => {
+   const currentY = event.touches[0].clientY;
+   const delta = touchStartY - currentY;
+   const direction = Math.sign(delta);
+   if (!direction) return;
+   if ((direction < 0 && activeIndex === 0) || (direction > 0 && activeIndex === journeyCopy.length - 1)) return;
+   event.preventDefault();
+   if (Math.abs(delta) >= 48) {
+    moveStep(direction);
+    touchStartY = currentY;
+   }
+  }, { passive: false });
  }
  activate(0);
 }
