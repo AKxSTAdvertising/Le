@@ -149,6 +149,41 @@ if (deck) {
  setStep(0);
 }
 
+/* ---------- homepage journey step selector ---------- */
+const journeySteps = $('#journeySteps');
+if (journeySteps) {
+ const journeyCopy = [
+  ['Talk — discovery call','We understand your investment range, preferred city, operating experience and timeline before recommending a direction.'],
+  ['Match — brand shortlist','We compare suitable concepts against your budget, preferred format and operating goals, then build a focused shortlist.'],
+  ['Territory — city evaluation','We assess local demand, competition, catchment potential and location fit before moving ahead.'],
+  ['Review — business case','We walk through the operating model, support structure, expected costs and unit economics so you can make an informed decision.'],
+  ['Sign — agreement','Once the commercial terms and territory are agreed, the franchise documentation and next milestones are confirmed.'],
+  ['Onboard — prepare the team','We coordinate operating playbooks, hiring plans, training and opening-readiness tasks with your team.'],
+  ['Launch — open and grow','We coordinate the opening plan, local launch activity and ongoing performance reviews as the business gets underway.']
+ ];
+ const title = $('#journeyDetailTitle');
+ const copy = $('#journeyDetailCopy');
+ const eyebrow = $('.journey-eyebrow', $('#journeyDetail'));
+ const cards = $('.mini-step', journeySteps);
+ const activateJourneyStep = index => {
+  const item = journeyCopy[index];
+  if (!item) return;
+  cards.forEach((card, i) => {
+   const active = i === index;
+   card.classList.toggle('active', active);
+   card.setAttribute('aria-pressed', String(active));
+  });
+  title.textContent = item[0];
+  copy.textContent = item[1];
+  eyebrow.textContent = 'STEP ' + String(index + 1).padStart(2, '0') + ' / 07';
+ };
+ journeySteps.addEventListener('click', event => {
+  const card = event.target.closest('.mini-step');
+  if (!card || !journeySteps.contains(card)) return;
+  activateJourneyStep(Number(card.dataset.step));
+ });
+}
+ 
 /* ---------- FAQ ---------- */
 const qas = $('#qas');
 if (qas) { const Q = [['What investment range should I expect?','Brands in the portfolio start at ₹90 L (Imly) and go up to ₹5 Cr (Chica Loca). Cafés and casual formats sit around ₹1 Cr; fine dining and nightlife at ₹3.5 Cr and above.'],['How quickly can I open my first location?','The average window from signed agreement to launch readiness is about 100 days, depending on site, fit-out and approvals.'],['Do you provide local marketing support?','Yes — launch campaigns, coordinated creative, local performance marketing, CRM workflows and lifecycle nurturing are part of the support model.'],['Will Le Rêve support hiring and launch planning?','Yes. You get SOPs, opening checklists, staffing frameworks and a full rollout calendar.'],['How do you check whether my city is suitable?','Through territory intelligence: demand heat maps, household density, competitor whitespace and store economics.'],['Can I request a concept brochure before deciding?','Yes — ask on the contact page or WhatsApp and the team will share the brand brief.'],['Is prior franchise experience required?','To be confirmed by Le Rêve.'],['Do partners receive territory exclusivity?','To be confirmed by Le Rêve.']];
