@@ -149,7 +149,7 @@ if (deck) {
  setStep(0);
 }
 
-/* ---------- homepage franchise journey ---------- */
+/* ---------- scroll-driven franchise journey ---------- */
 const journeySteps = $('#journeySteps');
 if (journeySteps) {
  const journeyCopy = [
@@ -165,31 +165,41 @@ if (journeySteps) {
  const copy = $('#journeyDetailCopy');
  const count = $('#journeyCount');
  const watermark = $('#journeyWatermark');
- const phase = $('.journey-phase', $('#journeyDetail'));
  const progress = $('#journeyProgress');
- const cards = $$('.journey-step', journeySteps);
- const activateJourneyStep = index => {
+ const steps = $$('.journey-step', journeySteps);
+ const activate = index => {
   const item = journeyCopy[index];
   if (!item) return;
-  cards.forEach((card, i) => {
-   const active = i === index;
-   card.classList.toggle('active', active);
-   card.setAttribute('aria-pressed', String(active));
-  });
+  steps.forEach((step, i) => step.classList.toggle('active', i === index));
   const number = String(index + 1).padStart(2, '0');
   title.textContent = item[0];
   copy.textContent = item[1];
   count.innerHTML = number + ' <i>/ 07</i>';
   watermark.textContent = number;
-  phase.textContent = 'PHASE ' + number;
   progress.style.width = ((index + 1) / journeyCopy.length * 100) + '%';
  };
- journeySteps.addEventListener('click', event => {
-  const card = event.target.closest('.journey-step');
-  if (!card || !journeySteps.contains(card)) return;
-  activateJourneyStep(Number(card.dataset.step));
- });
- activateJourneyStep(0);
+ if ('IntersectionObserver' in window) {
+  const observer = new IntersectionObserver(entries => {
+   entries.forEach(entry => {
+    if (entry.isIntersecting) activate(Number(entry.target.dataset.step));
+   });
+  }, { root: null, rootMargin: '-42% 0px -42% 0px', threshold: 0 });
+  steps.forEach(step => observer.observe(step));
+ } else {
+  const onScroll = () => {
+   const center = window.innerHeight * .5;
+   let nearest = 0, distance = Infinity;
+   steps.forEach((step, i) => {
+    const rect = step.getBoundingClientRect();
+    const d = Math.abs((rect.top + rect.height / 2) - center);
+    if (d < distance) { distance = d; nearest = i; }
+   });
+   activate(nearest);
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+ }
+ activate(0);
 }
  
 /* ---------- FAQ ---------- */
