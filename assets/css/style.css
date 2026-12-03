@@ -464,3 +464,5 @@ body:has(.stickyc) .wa{bottom:86px}
   .hero h1, .phero h1 { font-size:39px !important; }
   .tile, .tile.feat, .tile.wide { min-height:320px; }
 }
+
+.mini-step .mini-number{font-size:12px;color:var(--acc2);font-weight:700}
