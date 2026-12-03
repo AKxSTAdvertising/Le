@@ -451,8 +451,26 @@ body:has(.stickyc) .wa{bottom:86px}
   .panel, .tile, .cta { min-width:0; }
   .mosaic { max-width:100%; overflow:hidden; }
   .mosaic .ph { min-width:0; }
-  .bhero, .bhero .ph, .bhero .art, .deck, .deck .art { position:relative; z-index:0; }
-  .bhero .ph { min-height:280px; }
+  .deck, .deck .art { position:relative; z-index:0; }
+  /* Brand hero: background is a layer, never a second flex item. */
+  .bhero { position:relative; display:block; isolation:isolate; min-height:0; padding:112px 0 40px; overflow:hidden; }
+  .bhero>.ph { position:absolute; inset:0; width:100%; height:100%; min-height:0; z-index:0; pointer-events:none; }
+  .bhero>.ph img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center; }
+  .bhero>.ph .art { position:absolute; inset:0; padding:85px 18px 0; place-items:start end; }
+  .bhero>.ph .art svg { width:min(36%,150px); opacity:.25; }
+  .bhero::after { z-index:1; background:linear-gradient(180deg,rgba(10,11,16,.66),rgba(10,11,16,.83) 54%,var(--bg) 100%); }
+  .bhero>.w { position:relative; z-index:2; width:100%; max-width:100%; margin-inline:auto; min-width:0; }
+  .bhero .crumbs { flex-wrap:wrap; gap:6px; line-height:1.45; overflow-wrap:anywhere; }
+  .bhero h1 { width:100%; max-width:100%; font-size:clamp(34px,9vw,58px); line-height:1.04; letter-spacing:-.04em; margin:16px 0; overflow-wrap:break-word; }
+  .bhero h1 .ln,.bhero h1 .ln>span { max-width:100%; white-space:normal; overflow-wrap:break-word; }
+  .bhero .lead { max-width:100%; font-size:16px; line-height:1.55; overflow-wrap:break-word; }
+  .bhero>.w>div:not(.bstats)>.btn { flex:1 1 100%; width:100%; min-height:46px; padding:10px 14px; text-align:center; line-height:1.35; font-size:14px; }
+  .bhero .btn svg { flex-shrink:0; }
+  .bhero .bstats { grid-template-columns:repeat(2,minmax(0,1fr)); margin-top:24px; border-radius:16px; }
+  .bhero .bstats div { padding:14px 12px; overflow-wrap:anywhere; }
+  .bhero .bstats small { font-size:11px; line-height:1.4; margin-bottom:4px; }
+  .bhero .bstats b { display:block; font-size:clamp(16px,4.5vw,20px); line-height:1.25; }
+  .bhero .bstats .tbc { font-size:13px; }
   .stickyc { z-index:70; }
   .wa { z-index:75; }
   img, svg, video { max-width:100%; }
