@@ -415,3 +415,41 @@ body:has(.stickyc) .wa{bottom:86px}
   .wall{opacity:.35;right:-20%}
   .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+
+
+/* Mobile emergency layout correction */
+@media (max-width: 700px) {
+  html, body { overflow-x: hidden !important; }
+  .hero .wall, #wall, .wall, .hero .col { display: none !important; }
+  .hero { isolation: isolate; overflow: hidden; min-height: auto !important; padding: 118px 0 54px !important; }
+  .hero::before, .hero::after { pointer-events:none; }
+  .hero::after { z-index:0 !important; background:linear-gradient(180deg, transparent, var(--bg)) !important; }
+  .hero > .w { position:relative; z-index:2 !important; display:block !important; }
+  .hero > .w > div { position:relative; z-index:2 !important; max-width:100%; }
+  .hero h1, .phero h1 { max-width:100%; font-size:clamp(39px,10vw,58px) !important; line-height:.98 !important; letter-spacing:-.045em; }
+  .hero .lead, .phero .lead { max-width:38ch; font-size:15px !important; line-height:1.6; }
+  .band, section.band { position:relative; isolation:isolate; overflow:clip; }
+  .band > .w, section.band > .w { position:relative; z-index:1; }
+  .grid { display:grid !important; grid-template-columns:minmax(0,1fr) !important; grid-auto-flow:row !important; }
+  .tile, .tile.feat, .tile.wide { grid-column:1 !important; grid-row:auto !important; width:100%; min-width:0; }
+  .tile .more, .tile.feat .more { max-height:unset !important; opacity:1 !important; }
+  .pool-tools { position:relative; z-index:2; }
+  .seg { max-width:100%; }
+  .tools-r { min-width:0; }
+  .match, .two, .faq, .money, .mapw, .ctag, .team, .sim { display:grid; grid-template-columns:minmax(0,1fr) !important; }
+  .panel, .tile, .cta { min-width:0; }
+  .mosaic { max-width:100%; overflow:hidden; }
+  .mosaic .ph { min-width:0; }
+  .bhero, .bhero .ph, .bhero .art, .deck, .deck .art { position:relative; z-index:0; }
+  .bhero .ph { min-height:280px; }
+  .stickyc { z-index:70; }
+  .wa { z-index:75; }
+  img, svg, video { max-width:100%; }
+}
+@media (max-width: 390px) {
+  nav.top { width:calc(100% - 16px); }
+  nav.top .btn { display:none; }
+  .w { padding-inline:15px !important; }
+  .hero h1, .phero h1 { font-size:39px !important; }
+  .tile, .tile.feat, .tile.wide { min-height:320px; }
+}
