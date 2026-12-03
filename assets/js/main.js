@@ -149,7 +149,7 @@ if (deck) {
  setStep(0);
 }
 
-/* ---------- homepage journey step selector ---------- */
+/* ---------- homepage franchise journey ---------- */
 const journeySteps = $('#journeySteps');
 if (journeySteps) {
  const journeyCopy = [
@@ -163,8 +163,11 @@ if (journeySteps) {
  ];
  const title = $('#journeyDetailTitle');
  const copy = $('#journeyDetailCopy');
- const eyebrow = $('.journey-eyebrow', $('#journeyDetail'));
- const cards = $('.mini-step', journeySteps);
+ const count = $('#journeyCount');
+ const watermark = $('#journeyWatermark');
+ const phase = $('.journey-phase', $('#journeyDetail'));
+ const progress = $('#journeyProgress');
+ const cards = $$('.journey-step', journeySteps);
  const activateJourneyStep = index => {
   const item = journeyCopy[index];
   if (!item) return;
@@ -173,15 +176,20 @@ if (journeySteps) {
    card.classList.toggle('active', active);
    card.setAttribute('aria-pressed', String(active));
   });
+  const number = String(index + 1).padStart(2, '0');
   title.textContent = item[0];
   copy.textContent = item[1];
-  eyebrow.textContent = 'STEP ' + String(index + 1).padStart(2, '0') + ' / 07';
+  count.innerHTML = number + ' <i>/ 07</i>';
+  watermark.textContent = number;
+  phase.textContent = 'PHASE ' + number;
+  progress.style.width = ((index + 1) / journeyCopy.length * 100) + '%';
  };
  journeySteps.addEventListener('click', event => {
-  const card = event.target.closest('.mini-step');
+  const card = event.target.closest('.journey-step');
   if (!card || !journeySteps.contains(card)) return;
   activateJourneyStep(Number(card.dataset.step));
  });
+ activateJourneyStep(0);
 }
  
 /* ---------- FAQ ---------- */
