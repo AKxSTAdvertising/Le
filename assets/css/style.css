@@ -10,7 +10,7 @@ img{display:block;max-width:100%}
 .sf{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-.01em}
 .w{max-width:1280px;margin:0 auto;padding:0 max(4vw,20px)}
 .band{padding:clamp(80px,10vw,140px) 0;position:relative}
-.eb{font-size:14px;color:var(--acc2);font-weight:600;margin-bottom:18px;display:flex;align-items:center;gap:10px}
+.eb{display:none!important}
 .eb::before{content:"";width:28px;height:1px;background:currentColor}
 h2.d{font-size:clamp(38px,5.4vw,78px);margin:0 0 20px;text-wrap:balance}
 .lead{font-size:clamp(17px,1.35vw,19px);color:var(--mut);max-width:60ch;margin:0}
