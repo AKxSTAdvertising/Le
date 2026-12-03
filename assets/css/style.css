@@ -573,3 +573,14 @@ body:has(.stickyc) .wa{bottom:86px}
  #journeyTeaser .journey-detail-bottom>span{font-size:10px}
  #journeyTeaser .journey-detail-bottom .btn{width:auto;padding:10px 14px;font-size:11px}
 }
+
+
+/* Mobile sticky pin reliability: use a stable viewport track and sticky frame */
+@media(max-width:900px){
+ #journeyTeaser{height:700vh!important;min-height:700vh!important}
+ #journeyTeaser>.w{position:sticky;top:0;height:100vh;min-height:100vh;max-height:100vh;overflow:visible}
+}
+@media(max-width:600px){
+ #journeyTeaser>.w{padding-top: max(18px,env(safe-area-inset-top));padding-bottom:max(18px,env(safe-area-inset-bottom))}
+ #journeyTeaser .journey-detail{min-height:0}
+}
