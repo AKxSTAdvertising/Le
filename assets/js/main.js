@@ -149,7 +149,7 @@ if (deck) {
  setStep(0);
 }
 
-/* ---------- scroll-driven franchise journey ---------- */
+/* ---------- pinned, scroll-progress franchise journey ---------- */
 const journeySteps = $('#journeySteps');
 if (journeySteps) {
  const journeyCopy = [
@@ -167,9 +167,12 @@ if (journeySteps) {
  const watermark = $('#journeyWatermark');
  const progress = $('#journeyProgress');
  const steps = $$('.journey-step', journeySteps);
+ const journeySection = $('#journeyTeaser');
+ let activeIndex = -1;
  const activate = index => {
   const item = journeyCopy[index];
-  if (!item) return;
+  if (!item || index === activeIndex) return;
+  activeIndex = index;
   steps.forEach((step, i) => step.classList.toggle('active', i === index));
   const number = String(index + 1).padStart(2, '0');
   title.textContent = item[0];
@@ -178,51 +181,25 @@ if (journeySteps) {
   watermark.textContent = number;
   progress.style.width = ((index + 1) / journeyCopy.length * 100) + '%';
  };
- let activeIndex = 0;
- let wheelLocked = false;
- let wheelRemainder = 0;
- let touchStartY = 0;
- const moveStep = direction => {
-  const next = Math.max(0, Math.min(journeyCopy.length - 1, activeIndex + direction));
-  if (next === activeIndex) return false;
-  activeIndex = next;
-  activate(activeIndex);
-  return true;
+ let ticking = false;
+ const updateFromScroll = () => {
+  ticking = false;
+  if (!journeySection) return;
+  const rect = journeySection.getBoundingClientRect();
+  const scrollableDistance = Math.max(1, journeySection.offsetHeight - window.innerHeight);
+  const travelled = Math.min(scrollableDistance, Math.max(0, -rect.top));
+  const progressThroughSection = travelled / scrollableDistance;
+  const index = Math.min(journeyCopy.length - 1, Math.floor(progressThroughSection * journeyCopy.length));
+  activate(index);
  };
- const journeySection = $('#journeyTeaser');
- if (journeySection) {
-  journeySection.addEventListener('wheel', event => {
-   const direction = Math.sign(event.deltaY);
-   if (!direction) return;
-   if ((direction < 0 && activeIndex === 0) || (direction > 0 && activeIndex === journeyCopy.length - 1)) return;
-   event.preventDefault();
-   wheelRemainder += event.deltaY;
-   if (Math.abs(wheelRemainder) < 48 || wheelLocked) return;
-   const stepDirection = Math.sign(wheelRemainder);
-   wheelRemainder = 0;
-   if (moveStep(stepDirection)) {
-    wheelLocked = true;
-    window.setTimeout(() => { wheelLocked = false; }, 520);
-   }
-  }, { passive: false });
-
-  journeySection.addEventListener('touchstart', event => {
-   touchStartY = event.touches[0].clientY;
-  }, { passive: true });
-  journeySection.addEventListener('touchmove', event => {
-   const currentY = event.touches[0].clientY;
-   const delta = touchStartY - currentY;
-   const direction = Math.sign(delta);
-   if (!direction) return;
-   if ((direction < 0 && activeIndex === 0) || (direction > 0 && activeIndex === journeyCopy.length - 1)) return;
-   event.preventDefault();
-   if (Math.abs(delta) >= 48) {
-    moveStep(direction);
-    touchStartY = currentY;
-   }
-  }, { passive: false });
- }
- activate(0);
+ const requestUpdate = () => {
+  if (ticking) return;
+  ticking = true;
+  window.requestAnimationFrame(updateFromScroll);
+ };
+ window.addEventListener('scroll', requestUpdate, { passive: true });
+ window.addEventListener('resize', requestUpdate, { passive: true });
+ requestUpdate();
 }
  
 /* ---------- FAQ ---------- */
