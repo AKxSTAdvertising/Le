@@ -535,3 +535,41 @@ body:has(.stickyc) .wa{bottom:86px}
 .final-cta-aside small{display:block;margin-top:20px;color:rgba(255,255,255,.62);font-size:11px}
 @media(max-width:850px){.proof-grid{grid-template-columns:1fr}.proof-quote{min-height:250px}.final-cta{grid-template-columns:1fr;min-height:420px}.final-cta-aside{justify-self:start;align-self:auto;max-width:none;padding:16px 0 0;border-left:0;border-top:1px solid rgba(255,255,255,.25)}}
 @media(max-width:560px){.proof-heading{margin-bottom:28px}.proof-stat{min-height:125px;padding:18px}.proof-stat strong{font-size:40px}.proof-stat>span{font-size:12px}.proof-quote{padding:24px}.final-cta{padding:25px 20px;border-radius:22px;gap:22px}.final-cta-actions{flex-direction:column}.final-cta-actions .btn{width:100%}.final-cta .mosaic{grid-template-columns:repeat(3,minmax(0,1fr));opacity:.2}}
+
+
+/* Pinned franchise journey: keep the section in view while its seven steps progress */
+#journeyTeaser{position:relative;height:700vh;min-height:0;padding-block:0!important}
+#journeyTeaser>.w{position:sticky;top:0;height:100vh;height:100svh;min-height:620px;display:flex;flex-direction:column;justify-content:center;overflow:hidden;padding-top:clamp(24px,4vh,48px);padding-bottom:clamp(24px,4vh,48px)}
+#journeyTeaser>.w>h2{flex:0 0 auto;margin-bottom:0}
+#journeyTeaser .journey-layout{flex:1;min-height:0;align-items:center}
+#journeyTeaser .journey-rail{justify-content:center}
+#journeyTeaser .journey-detail{min-height:min(430px,calc(100svh - 230px))}
+@media(max-width:900px){
+ #journeyTeaser{height:700svh}
+ #journeyTeaser>.w{min-height:600px;padding-top:22px;padding-bottom:22px}
+ #journeyTeaser .journey-layout{gap:12px;margin-top:18px;align-content:center}
+ #journeyTeaser .journey-rail{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+ #journeyTeaser .journey-step{min-height:76px;padding:8px;gap:4px}
+ #journeyTeaser .journey-step>span{width:26px;height:26px;font-size:10px}
+ #journeyTeaser .journey-step b{font-size:13px}
+ #journeyTeaser .journey-step small{font-size:10px;margin-top:0}
+ #journeyTeaser .journey-detail{min-height:0;height:clamp(270px,42svh,360px);padding:20px 22px;gap:14px}
+}
+@media(max-width:600px){
+ #journeyTeaser>.w{min-height:560px}
+ #journeyTeaser>.w>h2{font-size:clamp(30px,8vw,42px)}
+ #journeyTeaser .journey-layout{grid-template-columns:1fr;gap:10px}
+ #journeyTeaser .journey-rail{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+ #journeyTeaser .journey-step{min-height:62px;padding:6px 5px;grid-template-columns:1fr;grid-template-rows:auto auto;justify-items:center;text-align:center}
+ #journeyTeaser .journey-step>span{width:22px;height:22px}
+ #journeyTeaser .journey-step small{display:none}
+ #journeyTeaser .journey-step b{font-size:11px}
+ #journeyTeaser .journey-detail{height:clamp(270px,40svh,330px);padding:16px;gap:12px}
+ #journeyTeaser .journey-detail-body{gap:10px}
+ #journeyTeaser .journey-watermark{font-size:62px}
+ #journeyTeaser .journey-detail h3{font-size:22px;margin:8px 0}
+ #journeyTeaser .journey-detail p{font-size:12px;line-height:1.5}
+ #journeyTeaser .journey-detail-bottom{padding-top:12px;gap:10px}
+ #journeyTeaser .journey-detail-bottom>span{font-size:10px}
+ #journeyTeaser .journey-detail-bottom .btn{width:auto;padding:10px 14px;font-size:11px}
+}
